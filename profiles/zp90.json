@@ -1,0 +1,28 @@
+{
+  "label": "Sonos Connect (ZP90) — famille modèle 17 (CONNECTX), fw 86.12",
+  "description": "Profil preuve — même famille que le donateur (17), line-in SANS amplificateur (MODEL_CATALOG §2 ligne 17 : CONNECT_EDEN/PARAMOUNT/REDROCKS → « Connect » ; §4 PARAMOUNT « line-in »). Icône icon-ZP90.png disponible (rootfs m17, dans fixtures).",
+  "notes": [
+    "GAP : profil mince — le ZP90 n'a jamais été sondé sur réseau (aucun GT) ; bloc constantes §6.2 en fallback DEFAULT_CONSTS (capabilities/device_features/eq/…), à affiner par sonde.",
+    "GAP : features (hex fw86) sans GT — défaut dataclass décimal conservé ; hw_version/hw_version_str sans GT (fallback #HW_VERSION# hex) ; display_version sans GT → troncature « 86.12 ».",
+    "software_version 86.12-83150 = dernière firme archivée famille 17 (MODEL_CATALOG §2 ligne 17).",
+    "retail_mode 0 = observation famille (GT ZP120 .214), non sourcé spécifiquement ZP90.",
+    "series_id C100 = famille 17 donateur → ZONETYPE 3 via fallback (logique historique) ; plausible (zoneplayer amplify-line-in), non GT.",
+    "ssdp_tag vide → fallback zp_tag « ZP90 » (convention fw86 : chaîne produit complète, MODEL_CATALOG §3)."
+  ],
+  "fw_gen": 86,
+  "model": 17,
+  "series_id": "C100",
+  "zp_tag": "ZP90",
+  "display_name": "Connect",
+  "software_version": "86.12-83150",
+  "sw_generation": 2,
+  "amp_on_time": 0,
+  "retail_mode": 0,
+  "variant": 1,
+  "profile": {
+    "has_line_in": true,
+    "has_headphone_jack": false,
+    "icon_file": "img/icon-ZP90.png",
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

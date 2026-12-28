@@ -1,0 +1,42 @@
+{
+  "label": "Sonos Sub Gen 3 (Sub) — VERTIGO, famille modèle 32, fw 98",
+  "description": "Profil catalogue — Sonos Sub Gen 3 (package model 32, VERTIGO). zp_tag retail « Sub » (énum SUB_VERTIGO) : identique à sub.json (Sub Gen 1, package 8) — les deux se distinguent par `model` (32 vs 8) et la firme.",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 32 — produit « Sub », codename `VERTIGO`, package model 32 ; modelNumber retail « Sub » (source catalogue : « Sub » (énum `SUB_VERTIGO`) — pas de S-number au catalogue pour les Sub).",
+    "software_version « 98.1-83231 » = dernière firme archivée de la plage §2 ligne 32 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 98.1 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "Icône : §2 ligne 32 + §5 — `icon-Sub.png` DISPONIBLE ET DÉJÀ servie (copiée 23/12 dans fixtures/htdocs8611/img depuis le rootfs fenway).",
+    "« subwoofer sans fil (bonding) » ; sémantique bonding Sub non RE (SUB_FIRMWARE.md §4/§7) → ce profil couvre découverte/description, pas un « Sub fonctionnel dans l'app ».",
+    "speaker_settings = 5 clés du squelette MODEL_CATALOG §6.3 (sans SpeakerSize) — même réserve que sub.json : « à confirmer par sonde/REA ».",
+    "GAP : clé RSA MANQUANTE (§2 ligne 32, §7 + SUB_FIRMWARE.md §2 — destinataire `8e78af62…` ∉ les 7 clés récupérées).",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 98,
+  "model": 32,
+  "zp_tag": "Sub",
+  "display_name": "Sub",
+  "software_version": "98.1-83231",
+  "display_version": "",
+  "sw_generation": 2,
+  "min_compatible_version": "97.0-00000",
+  "legacy_compatible_version": "58.0-00000",
+  "api_version": "1.55.0",
+  "ns_version": "44",
+  "retail_mode": 0,
+  "variant": 2,
+  "profile": {
+    "icon_file": "img/icon-Sub.png",
+    "speaker_settings": [
+      "SubGain",
+      "SubCrossover",
+      "SubPolarity",
+      "SubEnable",
+      "BondedState"
+    ],
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

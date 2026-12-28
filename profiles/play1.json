@@ -1,0 +1,27 @@
+{
+  "label": "Sonos Play:1 (S1) — FENWAY, famille modèle 8, fw 86",
+  "description": "Profil catalogue — Play:1 (S1), même package model 8 (FENWAY) que le Sub Gen 1 et le Play:5 Gen 1 : les trois produits partagent famille/fermes, seul le zp_tag retail les distingue (§2 ligne 8, sous-modèles FENWAY/ANVIL/AMOEBA/LP).",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 8 — produit « Play:1 », codename `FENWAY`, package model 8 ; modelNumber retail « S1 » (source catalogue : `S1` (Play:1)).",
+    "software_version « 86.12-83150 » = dernière firme archivée de la plage §2 ligne 8 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 86.12 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "Icône : §2 ligne 8 + §5 — `icon-S1.png` DISPONIBLE dans les rootfs m8 (upd_re/sub/m8/rootfs_3416, rootfs_8612) mais PAS dans fixtures/htdocs8611/img → 404 tant que l'icône n'y est pas posée (recette §8 étape 2).",
+    "GAP : le Play:5 Gen 1 de la même ligne 8 a un modelNumber « n.c. » → non profilable (pas de zp_tag GT) ; seul le Sub Gen 1 (sub.json) et le Play:1 sont séparés ici.",
+    "« Play:1 compact » — aucune capacité dérivée (n'invente rien).",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 86,
+  "model": 8,
+  "zp_tag": "S1",
+  "display_name": "Play:1",
+  "software_version": "86.12-83150",
+  "display_version": "",
+  "profile": {
+    "icon_file": "img/icon-S1.png",
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

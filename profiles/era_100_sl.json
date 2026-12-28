@@ -1,0 +1,26 @@
+{
+  "label": "Sonos Era 100 SL (S62) — BAMBINO, famille modèle 49, fw 98",
+  "description": "Profil catalogue — Sonos Era 100 SL (S62), révision BAMBINO (package model 49, même package que l'Era 100 refresh S57 déjà profilé en GT par era_100.json).",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 49 — produit « Era 100 SL », codename `BAMBINO`, package model 49 ; modelNumber retail « S62 » (source catalogue : « Era 100 SL (S62) » (colonne Produit, xlf `BAMBINO`, package 49) ; énum `ERA_100_SL_BAMBINO`).",
+    "software_version « 98.1-83231 » = dernière firme archivée de la plage §2 ligne 49 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 98.1 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "GAP : le modelNumber « S62 » est lu dans la colonne « Produit » de §2 ligne 49 (xlf BAMBINO) — la colonne « modelNumber retail » de cette même ligne ne retient que « S57 = GT capture Era 100 réelle ». S62 n'apparaît pas dans les jeux cki/xgi cités §3.",
+    "GAP : le catalogue ne donne AUCUNE capacité distincte pour la variante SL (§2 ligne 28 « voix désactivée (SL) » porte sur One SL, non généralisée) → rien dérivé d'era_100.json (qui lui est un GT réseau).",
+    "GAP : clé RSA manquante (§2 ligne 49, §7).",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 98,
+  "model": 49,
+  "zp_tag": "S62",
+  "display_name": "Era 100 SL",
+  "software_version": "98.1-83231",
+  "display_version": "",
+  "profile": {
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

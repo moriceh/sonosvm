@@ -1,0 +1,28 @@
+{
+  "label": "Sonos Beam (S31) — BRAVO, famille modèle 35, fw 98",
+  "description": "Profil catalogue — Sonos Beam Gen 2 (S31), soundbar famille BRAVO (package model 35). display_name « Beam » = nom retail (le « gen 2 » est le qualificatif xlf « Beam - gen 2 »).",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 35 — produit « Beam », codename `BRAVO`, package model 35 ; modelNumber retail « S31 » (source catalogue : `S31` (xlf « Beam - gen 2 ») ; énum `BEAM_BRAVO`).",
+    "software_version « 98.1-83231 » = dernière firme archivée de la plage §2 ligne 35 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 98.1 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "GAP : icône — MODEL_CATALOG §2 ligne 35 « MANQUANTE » et §5 ne répertorie aucune icône `icon-S31.png` sur disque (les seules disponibles : ZP120 / S5 / ZP90 / Sub / S1 / S3) → icon_file omis, dérivation historique /img/icon-S31.png = 404 tant que l'icône n'est pas posée (recette §8 étape 2).",
+    "GAP : le Beam SL de la même ligne 35 n'est PAS profilé — le catalogue ne donne aucun modelNumber pour lui (seul S31 est énoncé).",
+    "Distinct du Beam Gen 1 (S14, package 23, beam.json).",
+    "« soundbar, voix » — pas de deviceFeatures dérivée.",
+    "GAP : clé RSA manquante (§2 ligne 35, §7).",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 98,
+  "model": 35,
+  "zp_tag": "S31",
+  "display_name": "Beam",
+  "software_version": "98.1-83231",
+  "display_version": "",
+  "profile": {
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

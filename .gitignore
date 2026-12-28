@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Local private identities & certificates (never commit!)
+identities/
+certs/
+cert_recovered/
+*.pem
+*.key
+*.crt
+*.der
+*.p12
+*.pfx
+*.rcb
+
+# Private LAN / oracle captures
+fixtures/era100/
+fixtures/oracle_fw86/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

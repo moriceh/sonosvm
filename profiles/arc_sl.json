@@ -1,0 +1,26 @@
+{
+  "label": "Sonos Arc SL (S34) — APOLLO_X, famille modèle 27, fw 98",
+  "description": "Profil catalogue — Sonos Arc SL (S34), variante « SL » famille APOLLO_X (package model 27).",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 27 — produit « Arc SL », codename `APOLLO_X`, package model 27 ; modelNumber retail « S34 » (source catalogue : `S34` (xlf `APOLLO_X`) ; énum `ARC_SL_APOLLOX`).",
+    "software_version « 98.1-83231 » = dernière firme archivée de la plage §2 ligne 27 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 98.1 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "GAP : icône — MODEL_CATALOG §2 ligne 27 « MANQUANTE » et §5 ne répertorie aucune icône `icon-S34.png` sur disque (les seules disponibles : ZP120 / S5 / ZP90 / Sub / S1 / S3) → icon_file omis, dérivation historique /img/icon-S34.png = 404 tant que l'icône n'est pas posée (recette §8 étape 2).",
+    "GAP : le catalogue ne donne AUCUNE capacité distincte pour la variante SL (§2 ligne 28 mentionne « voix désactivée (SL) » pour One SL, observation portée sur la ligne 28 et non généralisée) → capabilities deviceFeatures laissées au fallback, rien déduit d'Arc.",
+    "Même package/plage de firmes que arc.json (S19) — §2 ligne 27.",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 98,
+  "model": 27,
+  "zp_tag": "S34",
+  "display_name": "Arc SL",
+  "software_version": "98.1-83231",
+  "display_version": "",
+  "profile": {
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

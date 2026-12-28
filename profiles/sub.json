@@ -1,0 +1,34 @@
+{
+  "label": "Sonos Sub Gen 1 (Sub) — FENWAY, famille modèle 8, fw 86.12",
+  "description": "Profil preuve — kit SUB_FIRMWARE.md §7 (model 8, zp_tag « Sub », icône icon-Sub.png déjà posée dans fixtures/htdocs8611/img). Sémantique bonding Sub = inconnue RE (§4/§7) : ce profil couvre la découverte/la description, pas un « Sub fonctionnel dans l'app ».",
+  "notes": [
+    "GAP : capabilities/device_features/audio_input/line_in_level/vli_volume non sourcées (SUB_FIRMWARE §7 : « un Sub n'a rien de tout ça ») → fallback DEFAULT_CONSTS Connect:Amp, à affiner par sonde/rootfs.",
+    "GAP : features (hex fw86) sans GT — défaut dataclass décimal (ancien format VM patchwork) conservé, à remplacer par le hex GT.",
+    "GAP : series_id/hw_version/hw_version_str/extra_version/ns_version/min-legacy compat sans GT — défauts dataclass ; display_version sans GT → fallback troncature software_version (« 86.12 »).",
+    "speaker_settings = 5 clés du squelette MODEL_CATALOG §6.3 (pas SpeakerSize) — à confirmer par sonde/REA.",
+    "software_version 86.12-83150 = dernière firme archivée fenway (MODEL_CATALOG §2 ligne 8).",
+    "ssdp_tag vide → fallback zp_tag « Sub » (convention fw86 : chaîne produit complète, MODEL_CATALOG §3)."
+  ],
+  "fw_gen": 86,
+  "model": 8,
+  "submodel": 2,
+  "zp_tag": "Sub",
+  "display_name": "Sub",
+  "software_version": "86.12-83150",
+  "sw_generation": 2,
+  "amp_on_time": 0,
+  "retail_mode": 1,
+  "variant": 1,
+  "profile": {
+    "color": "Black",
+    "speaker_settings": ["SubGain", "SubCrossover", "SubPolarity",
+                         "SubEnable", "BondedState"],
+    "has_line_in": false,
+    "has_headphone_jack": false,
+    "internal_speaker_size": -1,
+    "memory_mb": 64,
+    "flash_mb": 64,
+    "icon_file": "img/icon-Sub.png",
+    "htdocs": "fixtures/htdocs8611"
+  }
+}

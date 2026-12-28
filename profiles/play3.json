@@ -1,0 +1,27 @@
+{
+  "label": "Sonos Play:3 (S3) — FILLMORE, famille modèle 12, fw 86",
+  "description": "Profil catalogue — Play:3 (S3), famille FILLMORE (package model 12).",
+  "notes": [
+    "GT catalogue : MODEL_CATALOG §2 ligne 12 — produit « Play:3 », codename `FILLMORE`, package model 12 ; modelNumber retail « S3 » (source catalogue : `S3` (models.json)).",
+    "software_version « 86.12-83150 » = dernière firme archivée de la plage §2 ligne 12 (même règle que sub.json / zp90.json : « dernière firme archivée »).",
+    "GAP : display_version posé à « \" » (sentinelle « pas de GT ») → display_version_effective retombe sur la troncature de software_version (« 86.12 ») ; aucun GT court par modèle au catalogue (cf. Era GT 18.8 ≠ troncature 97.1).",
+    "Icône : §2 ligne 12 + §5 — `icon-S3.png` DISPONIBLE (rootfs m8) mais pas dans fixtures/htdocs8611/img → 404 tant qu'elle n'y est pas posée (recette §8 étape 2).",
+    "« compact » — aucune capacité dérivée (n'invente rien).",
+    "Clé RSA récupérée (§2 ligne 12 `e35f7c21…`, §7).",
+    "GAP : capabilities / device_features / color / speaker_settings / audio_input / trueplay / wireless non sourcées par MODEL_CATALOG pour ce modèle (§6.2 « deviceFeatures … intégralement par modèle ») → fallback DEFAULT_CONSTS (Connect:Amp) ; à affiner par sonde ou rootfs, pas d'invention.",
+    "GAP : submodel / revision / series_id / hw_version (entier) / hw_version_str / features / extra_version / ns_version / min_compatible_version / legacy_compatible_version / amp_on_time / retail_mode / variant sans GT au catalogue → défauts dataclass ou valeurs du fichier d'identité (donor = ZP120 fw 86) ; « n'invente rien ».",
+    "GAP : sw_generation non posé — le catalogue ne mappe pas « package model ↔ génération filaire » (§6.1 ne donne que 1 = legacy / ≥2 = S2 sans table par modèle) → repris de l'identité de base (donor 2).",
+    "GAP : htdocs fw86 seul disponible (§6.2) — les templates/SCPD S2 modernes sont un autre jeu (la forme Era est dans fixtures/era100) ; le device description est donc rendu avec fixtures/htdocs8611 et les valeurs de ce profil.",
+    "GAP : infohash — formule inconnue (§6.1, INFOHASH_*.md) → non inventé (laissé vide)."
+  ],
+  "fw_gen": 86,
+  "model": 12,
+  "zp_tag": "S3",
+  "display_name": "Play:3",
+  "software_version": "86.12-83150",
+  "display_version": "",
+  "profile": {
+    "icon_file": "img/icon-S3.png",
+    "htdocs": "fixtures/htdocs8611"
+  }
+}
