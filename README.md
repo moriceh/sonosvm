@@ -16,7 +16,7 @@ flowchart LR
     LAN["LAN (SSDP 239.255.255.250:1900 / mDNS 224.0.0.251:5353)"] <-->|"IP_MULTICAST_IF"| VM
     VM -->|"--auto-join (read-only ZGT + GENA SUBSCRIBE)"| Real["Real Sonos Coordinator"]
     Real -->|"GENA NOTIFY /notify"| VM
-    VM -->|"Open HTTP / mp3radio / TuneIn OPML"| FF["ffplay (optional local audio)"]
+    VM -->|"HTTP / x-rincon-mp3radio"| FF["ffplay (optional local audio)"]
 ```
 
 ---
@@ -90,7 +90,7 @@ Located in [`profiles/`](profiles/) — see [docs/MODEL_PROFILES.md](docs/MODEL_
 | **REST & WebSocket API v1** | ✅ | `/api/v1/players/...` and `/websocket/api` (`v1.api.smartspeaker.audio`) with volume/group event push. |
 | **Controllers** | ✅ | Works cleanly with **Home Assistant**, **Music Assistant**, and **`soco`** over HTTP `:1400`. |
 | **Dynamic `--auto-join`** | ✅ | Zero hardcoded UUIDs/IPs. Adopts LAN household in memory (SSDP headers with SOAP `GetHouseholdID` fallback), mirrors coordinator `TrackURI`, transport state, and group volume (`GetGroupVolume`). |
-| **Local mirror audio** | ✅ | Plays resolvable open streams (`x-rincon-mp3radio://`, HTTP/file, public TuneIn OPML) via `ffplay` when available. |
+| **Local mirror audio** | ✅ | Plays `http://`, `https://`, `file:`, `x-file-cifs:`, and `x-rincon-mp3radio://` streams via `ffplay` when available. Cloud-resolved schemes (`x-sonosapi-stream:`, `x-sonosapi-radio:`) are left unresolved offline (no TuneIn OPML workaround). |
 | **VM ↔ VM grouping** | ✅ | Full `AddMember`, `RemoveMember`, `x-rincon:`, `BecomeGroupCoordinatorAndSource`, and `BecomeCoordinatorOfStandaloneGroup` flows. |
 | **Real Sonos native grouping / Sub bonding** | ❌ | Blocked by firmware TLS certificate verification (`upnpovertls`) — see below. |
 
@@ -127,7 +127,7 @@ sonosvm/
 │   ├── hwptp.py           # hwptp protobuf codec & topic helpers
 │   ├── identity.py        # Identity dataclass & random locally-administered minting
 │   ├── linein.py          # Line-in pipe helper (POSIX)
-│   ├── player.py          # Transport state machine & ffplay/mp3radio/TuneIn playback
+│   ├── player.py          # Transport state machine & ffplay playback
 │   ├── profiles.py        # Model profile loader & resolver
 │   ├── soap.py            # Lightweight SOAP parser/client
 │   └── templates.py       # XML description, /status, and ZoneGroupState renderers
@@ -166,7 +166,6 @@ PYTHONPATH=src python3 tests/test_description.py
 PYTHONPATH=src python3 tests/test_member_align.py
 PYTHONPATH=src python3 tests/test_group_ingest.py
 PYTHONPATH=src python3 tests/test_hwptp.py
-PYTHONPATH=src python3 tests/test_tunein.py
 ```
 
 Loopback integration tests (use dedicated local ports `1410–1432`):
