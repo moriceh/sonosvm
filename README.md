@@ -3,8 +3,11 @@
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen)
 ![Profiles: 29](https://img.shields.io/badge/model%20profiles-29-orange)
+![Sonos S2](https://img.shields.io/badge/target-Sonos%20S2%20(fw%2086%E2%80%9398)-black)
 
-A **pure-Python (standard library only)** virtual Sonos zone player implementing the UPnP / SOAP / GENA / SSDP / mDNS / WebSocket API v1 protocol surface, with **29 Sonos model profiles** and automatic LAN household discovery.
+A **pure-Python (standard library only)** virtual **Sonos S2** zone player (`swGen=2`, firmware `86.x`–`98.x`) implementing the UPnP / SOAP / GENA / SSDP / mDNS / WebSocket API v1 protocol surface, with **29 Sonos model profiles** and automatic LAN household discovery.
+
+> **S2 vs S1**: `sonosvm` targets **Sonos S2** (`swGen=2`, ZGS v2, S2 `DeviceProperties`, REST/WebSocket API v1, TLS `:1443`/`:1843`). Sonos S1 (`swGen=1`, fw `57.x` max) shares basic UPnP/SOAP verbs but uses different `ZoneGroupState` / `DeviceProperties` payloads and is a separate ecosystem.
 
 ---
 
