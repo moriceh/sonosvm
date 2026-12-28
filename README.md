@@ -6,8 +6,6 @@
 
 A **pure-Python (standard library only)** virtual Sonos zone player implementing the UPnP / SOAP / GENA / SSDP / mDNS / WebSocket API v1 protocol surface, with **29 Sonos model profiles** and automatic LAN household discovery.
 
-> No personal identifiers, no hardcoded LAN IPs, no device certificates, and no proprietary root CA bundles are included.
-
 ---
 
 ## Architecture

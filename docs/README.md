@@ -2,7 +2,7 @@
 
 This directory contains technical guides and sanitized reverse-engineering notes for **sonosvm**.
 
-> **Privacy note**: All personal identifiers (UUIDs, MAC addresses, household IDs, location IDs, AUIDs, cert serials, LAN/VPN IPs, room names, and local user paths) have been replaced with generic placeholders (`192.0.2.x`, `100.64.0.1`, `02:00:00:...`, `<HOUSEHOLD_ID>`, etc.).
+> Note: example addresses and IDs in these notes use documentation placeholders (`192.0.2.x`, `100.64.0.1`, `02:00:00:...`).
 
 ---
 
